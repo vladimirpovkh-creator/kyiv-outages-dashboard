@@ -1,8 +1,9 @@
 {
-  "checked_at": "2026-11-28T20:13:40.867818+02:00",
+  "checked_at": "2026-11-30T01:17:39.785543+02:00",
   "source": "https://www.dtek-krem.com.ua/ua/shutdowns",
-  "source_status": "unavailable",
+  "source_status": "reachable",
   "confirmed_daily_schedules": false,
   "data_status": "not_connected",
-  "message": "Офіційні графіки за 12 чергами ще не підключено. Дані рейтингу історичні та неперевірені."
+  "message": "Сторінка ДТЕК доступна, але машинозчитувані графіки для всіх черг ще не підтверджені.",
+  "page_sha256": "0e1e07519af2cae9072304beb844f94abc88bb2b234bfd76715e4f0fd6b72420"
 }
