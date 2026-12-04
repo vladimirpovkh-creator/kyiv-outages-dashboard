@@ -2,14 +2,14 @@
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "topic_id": 63,
-  "updated_at": "2026-12-01T02:22:20.049225+00:00",
+  "updated_at": "2026-12-04T16:54:06.054498+00:00",
   "period_start": "2026-10-29",
-  "period_end": "2026-11-30",
+  "period_end": "2026-12-03",
   "method": "explicit_switch_messages_and_bounded_intervals",
   "interval_policy": "state_carries_until_next_confirmed_switch",
   "max_unconfirmed_interval_hours": null,
-  "messages_examined": 348,
-  "switch_events_found": 205,
+  "messages_examined": 385,
+  "switch_events_found": 224,
   "reached_archive_boundary": true,
   "days": {
     "2026-10-29": {
@@ -242,14 +242,35 @@
       "unknown_hours": 0.0,
       "day_hours": 24.0,
       "covered_hours": 24.0
+    },
+    "2026-12-01": {
+      "on_hours": 15.9353,
+      "off_hours": 8.0647,
+      "unknown_hours": 0.0,
+      "day_hours": 24.0,
+      "covered_hours": 24.0
+    },
+    "2026-12-02": {
+      "on_hours": 12.7456,
+      "off_hours": 11.2544,
+      "unknown_hours": 0.0,
+      "day_hours": 24.0,
+      "covered_hours": 24.0
+    },
+    "2026-12-03": {
+      "on_hours": 10.6261,
+      "off_hours": 13.3739,
+      "unknown_hours": 0.0,
+      "day_hours": 24.0,
+      "covered_hours": 24.0
     }
   },
   "totals": {
-    "on_hours": 492.774,
-    "off_hours": 299.226,
+    "on_hours": 532.081,
+    "off_hours": 331.919,
     "unknown_hours": 0.0,
-    "day_hours": 792.0,
-    "covered_hours": 792.0
+    "day_hours": 864.0,
+    "covered_hours": 864.0
   },
   "note": "Оцінка за повідомленнями про перемикання: кожен відомий стан переноситься до наступного повідомлення, без довільного ліміту в 12 годин. Пропущені повідомлення можуть змінити оцінку; до першого підтвердженого стану час невідомий. Це не дані лічильника."
 }
