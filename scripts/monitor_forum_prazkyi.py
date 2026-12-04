@@ -11,6 +11,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "data" / "forum-prazkyi-status.json"
 TOPIC_ID = 63
+FORUM_CHAT_ID = -1003972897120
 SOURCE = "ForumPrazkyi / тема 63"
 MAX_AGE = dt.timedelta(hours=24)
 
@@ -42,6 +43,18 @@ def request_updates(token, offset):
         raise ValueError("Telegram returned an invalid response")
     return data["result"]
 
+async def resolve_forum_chat(client):
+    """Resolve only the configured chat ID, including fresh StringSession clients."""
+    try:
+        return await client.get_input_entity(FORUM_CHAT_ID)
+    except ValueError:
+        # StringSession does not persist the entity/access-hash cache.
+        async for dialog in client.iter_dialogs():
+            if dialog.id == FORUM_CHAT_ID:
+                return dialog.input_entity
+    raise ValueError("Configured forum chat is not accessible to this Telegram session")
+
+
 async def fetch_user_topic_messages():
     """Read recent replies of forum topic 63 via an authorized member session."""
     from telethon import TelegramClient
@@ -53,7 +66,7 @@ async def fetch_user_topic_messages():
     async with TelegramClient(StringSession(session), api_id, api_hash) as client:
         if not await client.is_user_authorized():
             raise PermissionError("Telegram session is not authorized")
-        entity = await client.get_entity("ForumPrazkyi")
+        entity = await resolve_forum_chat(client)
         async for msg in client.iter_messages(entity, limit=100, reply_to=TOPIC_ID):
             # iter_messages(reply_to=TOPIC_ID) is already server-scoped
             # to this forum topic. A second reply_to_top_id check wrongly
@@ -112,7 +125,7 @@ def main():
                     msg = update.get("message") or update.get("edited_message") or {}
                     chat = msg.get("chat") or {}
                     # Never accept messages from another group or topic.
-                    if str(chat.get("username", "")).casefold() != "forumprazkyi":
+                    if chat.get("id") != FORUM_CHAT_ID:
                         continue
                     if int(msg.get("message_thread_id") or 0) != TOPIC_ID:
                         continue
