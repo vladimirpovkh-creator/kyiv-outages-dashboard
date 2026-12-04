@@ -14,7 +14,7 @@ from aiohttp import web
 from telethon import TelegramClient, events
 from telethon.sessions import StringSession
 
-from monitor_forum_prazkyi import classify
+from monitor_forum_prazkyi import classify, resolve_forum_chat
 
 LOG = logging.getLogger("forum-realtime")
 UTC = dt.timezone.utc
@@ -125,7 +125,7 @@ sync_lock = asyncio.Lock()
 async def sync_latest():
     now = dt.datetime.now(UTC)
     async with sync_lock:
-        entity = await client.get_entity("ForumPrazkyi")
+        entity = await resolve_forum_chat(client)
         # Telegram server scopes this request to topic 63, including nested replies.
         messages = [msg async for msg in client.iter_messages(entity, reply_to=TOPIC_ID, limit=150)]
         store.apply(choose_latest(messages, now), dt.datetime.now(UTC))
@@ -185,7 +185,7 @@ async def main():
     await client.connect()
     if not await client.is_user_authorized():
         raise RuntimeError("Telegram session unauthorized")
-    entity = await client.get_entity("ForumPrazkyi")
+    entity = await resolve_forum_chat(client)
     client.add_event_handler(event_received, events.NewMessage(chats=entity))
     client.add_event_handler(event_received, events.MessageEdited(chats=entity))
     app = web.Application()
