@@ -57,6 +57,7 @@ async def read_events(start, now):
     """Backfill topic history, stopping one day before first archive day."""
     from telethon import TelegramClient
     from telethon.sessions import StringSession
+    from monitor_forum_prazkyi import resolve_forum_chat
 
     boundary = dt.datetime.combine(start - dt.timedelta(days=1), dt.time.min, KYIV).astimezone(UTC)
     events = []
@@ -70,7 +71,7 @@ async def read_events(start, now):
     async with client:
         if not await client.is_user_authorized():
             raise PermissionError("Telegram session not authorized")
-        entity = await client.get_entity("ForumPrazkyi")
+        entity = await resolve_forum_chat(client)
         async for msg in client.iter_messages(entity, reply_to=TOPIC_ID, limit=MAX_MESSAGES):
             when = msg.date.astimezone(UTC)
             if when < boundary:
