@@ -1,6 +1,11 @@
 name: Fetch independent DTEK schedule backup
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_backup_schedule.py'
+      - '.github/workflows/backup-schedule.yml'
   schedule:
     - cron: '13,43 * * * *'
 permissions:
