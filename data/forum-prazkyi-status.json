@@ -1,11 +1,13 @@
 {
-  "state": "unknown",
-  "changed_at": null,
-  "checked_at": "2026-12-04T10:05:43.655054+00:00",
+  "state": "off",
+  "changed_at": "2026-12-04T13:04:19+00:00",
+  "checked_at": "2026-12-04T16:50:31.435207+00:00",
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "place": "ЖК Форум Празький",
-  "reason": "Читання теми не вдалося: ValueError",
-  "message_id": null,
-  "last_update_id": 0
+  "reason": "Підтверджене повідомлення Telegram-теми 63",
+  "message_id": 7115,
+  "last_update_id": 0,
+  "topic_messages_read": 100,
+  "topic_events_recognized": 47
 }
