@@ -11,7 +11,7 @@ OUT = ROOT / "data" / "backup-schedule.json"
 SOURCE = "https://dtek-api.svitlo-proxy.workers.dev/"
 now = dt.datetime.now(dt.timezone.utc)
 today = now.astimezone(ZoneInfo("Europe/Kyiv")).date()
-headers = {"User-Agent":"KyivOutagesDashboard/1.0", "Accept":"application/json"}
+headers = {"User-Agent":"KyivOutagesDashboard/1.0", "Accept":"application/json", "Cache-Control":"no-cache"}
 with urllib.request.urlopen(urllib.request.Request(SOURCE, headers=headers), timeout=35) as response:
     raw = json.load(response)
     if response.status != 200:
