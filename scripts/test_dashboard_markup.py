@@ -104,6 +104,20 @@ class DashboardChecks(unittest.TestCase):
         self.assertIn('formatActualDuration(off)', HTML)
         self.assertNotIn('minimumFractionDigits:2,maximumFractionDigits:2', HTML)
 
+    def test_countdown_retains_date_matched_schedule(self):
+        self.assertIn("if(!a||!Number.isFinite(scheduleStamp)||now.getTime()<scheduleStamp)", HTML)
+        self.assertIn("a=arr(slots)", HTML)
+        self.assertIn("slots=current?.[date]?.['GPV'+queue.value]", HTML)
+        self.assertIn("approximate=now.getTime()-scheduleStamp>6*3600000", HTML)
+        self.assertIn("approximate?' (орієнтовно)':''", HTML)
+        self.assertNotIn("if(!a||!sourceVerified||Date.now()>validUntil)", HTML)
+
+    def test_schedule_freshness_warnings(self):
+        self.assertIn('age>6*3600000?"Застарілий резервний графік', HTML)
+        self.assertIn('age>3600000?"Резервний графік · давно не перевірявся', HTML)
+        self.assertIn("scheduleStamp=stamp", HTML)
+        self.assertIn("scheduleStamp=null", HTML)
+
     def test_existing_components(self):
         for section in ('id="dailySchedules"', 'id="archiveTitle"', 'data/forum-prazkyi-status.json'):
             self.assertIn(section, HTML)
