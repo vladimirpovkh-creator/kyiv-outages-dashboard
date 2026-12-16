@@ -2,14 +2,14 @@
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "topic_id": 63,
-  "updated_at": "2026-12-15T14:01:49.221992+00:00",
+  "updated_at": "2026-12-16T08:39:11.078380+00:00",
   "period_start": "2026-10-29",
-  "period_end": "2026-12-14",
+  "period_end": "2026-12-15",
   "method": "explicit_switch_messages_and_bounded_intervals",
   "interval_policy": "state_carries_until_next_confirmed_switch",
   "max_unconfirmed_interval_hours": null,
-  "messages_examined": 506,
-  "switch_events_found": 286,
+  "messages_examined": 518,
+  "switch_events_found": 290,
   "reached_archive_boundary": true,
   "days": {
     "2026-10-29": {
@@ -340,14 +340,21 @@
       "unknown_hours": 0.0,
       "day_hours": 24.0,
       "covered_hours": 24.0
+    },
+    "2026-12-15": {
+      "on_hours": 14.365,
+      "off_hours": 9.635,
+      "unknown_hours": 0.0,
+      "day_hours": 24.0,
+      "covered_hours": 24.0
     }
   },
   "totals": {
-    "on_hours": 690.168,
-    "off_hours": 437.832,
+    "on_hours": 704.533,
+    "off_hours": 447.467,
     "unknown_hours": 0.0,
-    "day_hours": 1128.0,
-    "covered_hours": 1128.0
+    "day_hours": 1152.0,
+    "covered_hours": 1152.0
   },
   "note": "Оцінка за повідомленнями про перемикання: кожен відомий стан переноситься до наступного повідомлення, без довільного ліміту в 12 годин. Пропущені повідомлення можуть змінити оцінку; до першого підтвердженого стану час невідомий. Це не дані лічильника."
 }
