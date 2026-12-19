@@ -1,13 +1,13 @@
 {
-  "state": "off",
-  "changed_at": "2026-12-19T20:16:56+00:00",
-  "checked_at": "2026-12-19T21:08:53.470336+00:00",
+  "state": "on",
+  "changed_at": "2026-12-19T21:34:23+00:00",
+  "checked_at": "2026-12-19T23:51:37.613806+00:00",
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "place": "ЖК Форум Празький",
   "reason": "Підтверджене повідомлення Telegram-теми 63",
-  "message_id": 7818,
+  "message_id": 7819,
   "last_update_id": 0,
   "topic_messages_read": 100,
-  "topic_events_recognized": 42
+  "topic_events_recognized": 40
 }
