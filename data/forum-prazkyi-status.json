@@ -1,7 +1,7 @@
 {
   "state": "on",
   "changed_at": "2026-12-21T18:11:51+00:00",
-  "checked_at": "2026-12-21T23:28:53.727964+00:00",
+  "checked_at": "2026-12-22T04:04:49.010331+00:00",
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "place": "ЖК Форум Празький",
@@ -9,5 +9,5 @@
   "message_id": 7864,
   "last_update_id": 0,
   "topic_messages_read": 100,
-  "topic_events_recognized": 43
+  "topic_events_recognized": 42
 }
