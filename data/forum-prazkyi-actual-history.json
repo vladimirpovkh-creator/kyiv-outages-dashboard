@@ -2,14 +2,14 @@
   "source": "ForumPrazkyi / тема 63",
   "group": "5.2",
   "topic_id": 63,
-  "updated_at": "2026-12-23T06:09:37.083006+00:00",
+  "updated_at": "2026-12-23T13:56:35.403738+00:00",
   "period_start": "2026-10-29",
   "period_end": "2026-12-22",
   "method": "explicit_switch_messages_and_bounded_intervals",
   "interval_policy": "state_carries_until_next_confirmed_switch",
   "max_unconfirmed_interval_hours": null,
-  "messages_examined": 597,
-  "switch_events_found": 323,
+  "messages_examined": 600,
+  "switch_events_found": 325,
   "reached_archive_boundary": true,
   "days": {
     "2026-10-29": {
