@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-26T23:01:26.469518+02:00",
+  "checked_at": "2026-12-27T23:32:20.536065+02:00",
   "source": "https://www.dtek-krem.com.ua/ua/shutdowns",
   "source_status": "reachable",
   "confirmed_daily_schedules": false,
   "data_status": "not_connected",
   "message": "Сторінка ДТЕК доступна, але машинозчитувані графіки для всіх черг ще не підтверджені.",
-  "page_sha256": "06be7fe8a5e27ab7c9c100d9a9b2f9f82e1007d4fcbea1e003a97ba8dcb0ae41"
+  "page_sha256": "fd7199a1f417228378edd8c9e7a6928eb277e02b7073218896321d3b3219f664"
 }
